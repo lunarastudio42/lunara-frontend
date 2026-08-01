@@ -3,9 +3,6 @@ export const mainNav = [
   { title: 'Properties', href: '/properties' },
   { title: 'Destinations', href: '/destinations' },
   { title: 'Experiences', href: '/experiences' },
-  { title: 'About Us', href: '/about' },
-  { title: 'Contact', href: '/contact' },
-  { title: 'Admin Login', href: '/login?returnUrl=/admin' },
 ];
 
 export const userNav = [
@@ -32,6 +29,7 @@ export const footerLinks = {
     { title: 'Our Team', href: '/team' },
     { title: 'Careers', href: '/careers' },
     { title: 'Partner with Us', href: '/partner' },
+    { title: 'Admin Portal', href: '/login?returnUrl=/admin' },
   ],
   support: [
     { title: 'Contact Us', href: '/contact' },
