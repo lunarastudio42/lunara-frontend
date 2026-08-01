@@ -15,6 +15,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { toggleWishlistItem } from '@/redux/slices/wishlistSlice';
+import { toast } from 'sonner';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 export default function PropertyDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -25,6 +26,7 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ slug
   
   const dispatch = useDispatch();
   const wishlistItems = useSelector((state: RootState) => state.wishlist.itemIds);
+  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
   const isWishlisted = property ? wishlistItems.includes(property._id) : false;
 
   useEffect(() => {
@@ -47,16 +49,23 @@ export default function PropertyDetailsPage({ params }: { params: Promise<{ slug
   }, [slug]);
 
   const handleWishlistToggle = async () => {
+    if (!isAuthenticated) {
+      toast.error('Please login to add properties to your wishlist');
+      return;
+    }
+
     if (!property) return;
+    
     // Optimistic UI update
     dispatch(toggleWishlistItem(property._id));
     
     try {
       await api.post(`/users/wishlist/${property._id}`);
-    } catch (error) {
+    } catch (error: any) {
       // Revert on failure
       dispatch(toggleWishlistItem(property._id));
-      console.error('Failed to update wishlist');
+      console.error('Failed to update wishlist', error);
+      toast.error(error.response?.data?.message || 'Failed to update wishlist. Please try again.');
     }
   };
 

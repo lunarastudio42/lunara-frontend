@@ -7,6 +7,7 @@ import { Property } from '@/types/property';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { toast } from 'sonner';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import { toggleWishlistItem } from '@/redux/slices/wishlistSlice';
@@ -19,11 +20,18 @@ interface PropertyCardProps {
 export default function PropertyCard({ property }: PropertyCardProps) {
   const dispatch = useDispatch();
   const wishlistItems = useSelector((state: RootState) => state.wishlist.itemIds);
+  const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
   const isWishlisted = property._id ? wishlistItems.includes(property._id) : false;
 
   const handleWishlist = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    
+    if (!isAuthenticated) {
+      toast.error('Please login to add properties to your wishlist');
+      return;
+    }
+
     if (!property._id) return;
     
     // Optimistic UI update
@@ -31,10 +39,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
     
     try {
       await api.post(`/users/wishlist/${property._id}`);
-    } catch {
+    } catch (error: any) {
       // Revert on failure
       dispatch(toggleWishlistItem(property._id));
-      console.error('Failed to update wishlist');
+      console.error('Failed to update wishlist', error);
+      toast.error(error.response?.data?.message || 'Failed to update wishlist. Please try again.');
     }
   };
 

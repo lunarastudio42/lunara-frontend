@@ -2,7 +2,7 @@ export const mainNav = [
   { title: 'All', href: '/', emoji: '🌐' },
   { title: 'Properties', href: '/properties', emoji: '🏡' },
   { title: 'Experiences', href: '/experiences', emoji: '🎈' },
-  { title: 'Services', href: '/properties?category=services', emoji: '🛎️' },
+  { title: 'Services', href: '/services', emoji: '🛎️' },
 ];
 
 export const userNav = [
