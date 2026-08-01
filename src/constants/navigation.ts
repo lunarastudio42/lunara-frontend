@@ -1,6 +1,6 @@
 export const mainNav = [
-  { title: 'All', href: '/properties', emoji: '🌐' },
-  { title: 'Homes', href: '/properties?category=villas', emoji: '🏡' },
+  { title: 'All', href: '/', emoji: '🌐' },
+  { title: 'Properties', href: '/properties', emoji: '🏡' },
   { title: 'Experiences', href: '/experiences', emoji: '🎈' },
   { title: 'Services', href: '/properties?category=services', emoji: '🛎️' },
 ];

@@ -27,6 +27,20 @@ export default function Header() {
   const isHome = pathname === '/';
   const hasDarkBg = isScrolled || !isHome;
 
+  // Helper function to calculate active state per route
+  const checkIsActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    if (href.startsWith('/properties')) {
+      return pathname.startsWith('/properties') && !href.includes('category=services');
+    }
+    if (href.includes('category=services')) {
+      return pathname.includes('category=services');
+    }
+    return pathname.startsWith(href);
+  };
+
+  const isPartnerActive = pathname.startsWith('/partner');
+
   return (
     <header
       className={cn(
@@ -54,19 +68,20 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Center Navigation Categories Bar (Matching User Reference Image) */}
+        {/* Center Navigation Categories Bar */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
           {mainNav.map((item) => {
-            const isActive = pathname === item.href || (item.href === '/properties' && pathname === '/');
+            const isActive = checkIsActive(item.href);
 
             return (
               <Link
-                key={item.href}
+                key={item.title}
                 href={item.href}
                 className={cn(
-                  'flex items-center gap-2 py-2 px-1 text-sm font-medium transition-all relative group cursor-pointer',
-                  hasDarkBg ? 'text-white hover:text-gold-400' : 'text-white/90 hover:text-white',
-                  isActive && (hasDarkBg ? 'text-gold-400 font-bold' : 'text-white font-bold')
+                  'flex items-center gap-2 py-2 px-1 text-sm transition-all relative group cursor-pointer',
+                  isActive 
+                    ? 'text-white font-bold' 
+                    : (hasDarkBg ? 'text-neutral-400 hover:text-white font-medium' : 'text-white/70 hover:text-white font-medium')
                 )}
               >
                 {item.emoji && (
@@ -74,22 +89,30 @@ export default function Header() {
                     {item.emoji}
                   </span>
                 )}
-                <span className="text-sm tracking-wide font-semibold">{item.title}</span>
+                <span className="text-sm tracking-wide">{item.title}</span>
                 
                 {/* Active Gold Underline Bar */}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500 rounded-full shadow-[0_0_8px_rgba(234,179,8,0.8)]" />
+                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold-500 rounded-full shadow-[0_0_8px_rgba(234,179,8,0.8)]" />
                 )}
               </Link>
             );
           })}
 
-          {/* Partner with us link embedded in nav */}
+          {/* Partner with us link */}
           <Link
             href="/partner"
-            className="text-sm font-medium text-white/80 hover:text-gold-400 transition-colors ml-2 hover:underline"
+            className={cn(
+              "text-sm relative py-2 px-1 transition-all ml-2 cursor-pointer",
+              isPartnerActive
+                ? "text-white font-bold"
+                : (hasDarkBg ? "text-neutral-400 hover:text-white font-medium" : "text-white/70 hover:text-white font-medium")
+            )}
           >
             Partner with us
+            {isPartnerActive && (
+              <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gold-500 rounded-full shadow-[0_0_8px_rgba(234,179,8,0.8)]" />
+            )}
           </Link>
         </nav>
 
@@ -133,25 +156,32 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent side="right" className="w-[300px] flex flex-col pt-16 px-6 bg-[#0a0a0a] text-white border-l border-gold-500/20">
                 <div className="flex flex-col gap-6">
-                  {mainNav.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-3 text-lg font-playfair transition-colors hover:text-gold-500",
-                        pathname === item.href && "text-gold-500 font-bold"
-                      )}
-                    >
-                      <span>{item.emoji}</span>
-                      <span>{item.title}</span>
-                    </Link>
-                  ))}
+                  {mainNav.map((item) => {
+                    const isActive = checkIsActive(item.href);
+                    return (
+                      <Link
+                        key={item.title}
+                        href={item.href}
+                        className={cn(
+                          "flex items-center gap-3 text-lg font-playfair transition-colors hover:text-gold-500",
+                          isActive ? "text-gold-500 font-bold" : "text-white/80"
+                        )}
+                      >
+                        <span>{item.emoji}</span>
+                        <span>{item.title}</span>
+                      </Link>
+                    );
+                  })}
                 </div>
                 
                 <div className="mt-auto pb-8 flex flex-col gap-3">
                   <Link 
                     href="/partner"
-                    className={cn(buttonVariants({ variant: "outline" }), "w-full text-gold-500 border-gold-500/50 hover:bg-gold-500/10 font-semibold h-11 text-sm")}
+                    className={cn(
+                      buttonVariants({ variant: "outline" }), 
+                      "w-full border-gold-500/50 font-semibold h-11 text-sm",
+                      isPartnerActive ? "bg-gold-500 text-black" : "text-gold-500 hover:bg-gold-500/10"
+                    )}
                   >
                     Partner With Us
                   </Link>
