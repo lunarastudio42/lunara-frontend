@@ -1,8 +1,8 @@
 export const mainNav = [
-  { title: 'Home', href: '/' },
-  { title: 'Properties', href: '/properties' },
-  { title: 'Destinations', href: '/destinations' },
-  { title: 'Experiences', href: '/experiences' },
+  { title: 'All', href: '/properties', emoji: '🌐' },
+  { title: 'Homes', href: '/properties?category=villas', emoji: '🏡' },
+  { title: 'Experiences', href: '/experiences', emoji: '🎈' },
+  { title: 'Services', href: '/properties?category=services', emoji: '🛎️' },
 ];
 
 export const userNav = [

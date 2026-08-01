@@ -1,10 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { Search, MapPin, Calendar, Users, ChevronDown, Plus, Minus, Globe, Home as HomeIcon, Compass, Bell } from 'lucide-react';
+import { Search, ChevronDown, Plus, Minus } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { popularDestinations } from '@/constants/locations';
 import { cn } from '@/lib/utils';
@@ -14,7 +13,6 @@ export default function Hero() {
   const parallaxRef = useRef<HTMLDivElement>(null);
 
   // Search States
-  const [activeCategory, setActiveCategory] = useState<'all' | 'homes' | 'experiences' | 'services'>('all');
   const [selectedWhere, setSelectedWhere] = useState('');
   const [checkInDate, setCheckInDate] = useState('');
   const [checkOutDate, setCheckOutDate] = useState('');
@@ -46,7 +44,6 @@ export default function Hero() {
     if (checkInDate) query.set('checkIn', checkInDate);
     if (checkOutDate) query.set('checkOut', checkOutDate);
     if (totalGuests > 0) query.set('guests', totalGuests.toString());
-    if (activeCategory !== 'all') query.set('category', activeCategory);
 
     router.push(`/properties?${query.toString()}`);
   };
@@ -57,13 +54,6 @@ export default function Hero() {
       behavior: 'smooth',
     });
   };
-
-  const categories = [
-    { id: 'all', label: 'All', icon: Globe, emoji: '🌐' },
-    { id: 'homes', label: 'Homes', icon: HomeIcon, emoji: '🏡' },
-    { id: 'experiences', label: 'Experiences', icon: Compass, emoji: '🎈' },
-    { id: 'services', label: 'Services', icon: Bell, emoji: '🛎️' },
-  ] as const;
 
   return (
     <section className="relative h-screen min-h-[750px] flex items-center justify-center overflow-hidden">
@@ -94,47 +84,8 @@ export default function Hero() {
           Experience India's most extraordinary luxury properties. Curated for the discerning traveler.
         </p>
 
-        {/* Categories Bar & Partner Link (Matching User Reference Image) */}
-        <div className="w-full max-w-3xl mb-4 opacity-0 animate-fade-in-up" style={{ animationDelay: '0.55s', animationFillMode: 'forwards' }}>
-          <div className="flex items-center justify-between sm:justify-center relative px-2 py-1">
-            {/* Category Tabs */}
-            <div className="flex items-center justify-center gap-4 sm:gap-8 mx-auto">
-              {categories.map((cat) => {
-                const isActive = activeCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={cn(
-                      "flex items-center gap-2 pb-2 px-1 text-sm font-medium transition-all relative group cursor-pointer",
-                      isActive ? "text-white font-semibold" : "text-white/70 hover:text-white"
-                    )}
-                  >
-                    <span className="text-lg sm:text-xl transition-transform group-hover:scale-110 duration-200">
-                      {cat.emoji}
-                    </span>
-                    <span className="text-sm sm:text-base tracking-wide">{cat.label}</span>
-                    {/* Active Underline Indicator */}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-white sm:bg-gold-500 rounded-full shadow-[0_0_10px_rgba(234,179,8,0.8)] transition-all duration-300" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* "Become a host / Partner" link optional right side */}
-            <Link
-              href="/partner"
-              className="hidden lg:inline-flex items-center text-xs text-white/80 hover:text-gold-400 font-medium transition-colors absolute right-0 bottom-3 gap-1 hover:underline"
-            >
-              Partner with us
-            </Link>
-          </div>
-        </div>
-
-        {/* Capsule Floating Search Bar (Exact Layout matching the screenshot) */}
-        <div className="w-full max-w-4xl opacity-0 animate-fade-in-up" style={{ animationDelay: '0.7s', animationFillMode: 'forwards' }}>
+        {/* Capsule Floating Search Bar */}
+        <div className="w-full max-w-4xl opacity-0 animate-fade-in-up" style={{ animationDelay: '0.6s', animationFillMode: 'forwards' }}>
           <div className="bg-white/95 backdrop-blur-md text-neutral-900 rounded-full p-2 sm:p-2.5 shadow-2xl shadow-black/50 border border-white/40 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-1 md:gap-0 transition-all duration-300">
 
             {/* Section 1: Where */}

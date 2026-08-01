@@ -31,15 +31,18 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        hasDarkBg ? 'bg-[#0a0a0a]/95 backdrop-blur-md shadow-lg border-b border-gold-500/20' : 'bg-transparent'
+        hasDarkBg 
+          ? 'bg-[#0a0a0a]/95 backdrop-blur-md shadow-lg border-b border-gold-500/20' 
+          : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent'
       )}
     >
       <div className="w-full max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between h-20">
+        
         {/* Logo */}
-        <Link href="/" className="flex flex-col items-center group shrink-0">
+        <Link href="/" className="flex flex-col items-start group shrink-0">
           <span className={cn(
             "font-playfair text-xl sm:text-2xl font-bold tracking-widest uppercase transition-colors",
-            hasDarkBg ? "text-gold-500 group-hover:text-gold-400" : "text-white group-hover:text-gold-500"
+            hasDarkBg ? "text-gold-500 group-hover:text-gold-400" : "text-white group-hover:text-gold-400"
           )}>
             Lunara
           </span>
@@ -51,48 +54,56 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {mainNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'text-sm font-medium transition-colors relative group',
-                hasDarkBg ? 'text-gold-400 hover:text-gold-300' : 'text-white/90 hover:text-gold-400',
-                pathname === item.href && (hasDarkBg ? 'text-gold-500 font-semibold' : 'text-gold-400 font-semibold')
-              )}
-            >
-              {item.title}
-              <span className={cn(
-                "absolute -bottom-1 left-0 w-0 h-0.5 bg-gold-500 transition-all duration-300 group-hover:w-full",
-                pathname === item.href && "w-full"
-              )} />
-            </Link>
-          ))}
+        {/* Center Navigation Categories Bar (Matching User Reference Image) */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+          {mainNav.map((item) => {
+            const isActive = pathname === item.href || (item.href === '/properties' && pathname === '/');
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  'flex items-center gap-2 py-2 px-1 text-sm font-medium transition-all relative group cursor-pointer',
+                  hasDarkBg ? 'text-white hover:text-gold-400' : 'text-white/90 hover:text-white',
+                  isActive && (hasDarkBg ? 'text-gold-400 font-bold' : 'text-white font-bold')
+                )}
+              >
+                {item.emoji && (
+                  <span className="text-lg transition-transform group-hover:scale-110">
+                    {item.emoji}
+                  </span>
+                )}
+                <span className="text-sm tracking-wide font-semibold">{item.title}</span>
+                
+                {/* Active Gold Underline Bar */}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold-500 rounded-full shadow-[0_0_8px_rgba(234,179,8,0.8)]" />
+                )}
+              </Link>
+            );
+          })}
+
+          {/* Partner with us link embedded in nav */}
+          <Link
+            href="/partner"
+            className="text-sm font-medium text-white/80 hover:text-gold-400 transition-colors ml-2 hover:underline"
+          >
+            Partner with us
+          </Link>
         </nav>
 
-        {/* Actions */}
+        {/* Right Actions */}
         <div className="flex items-center gap-3">
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link 
-              href="/partner"
-              className={cn(
-                buttonVariants({ variant: "ghost" }),
-                hasDarkBg 
-                  ? "text-gold-400 hover:text-gold-300 hover:bg-gold-500/10" 
-                  : "text-white/90 hover:text-gold-400 hover:bg-white/10", 
-                "rounded-full text-xs font-semibold px-4"
-              )}
-            >
-              Partner With Us
-            </Link>
-
+          {/* Desktop User Actions */}
+          <div className="hidden lg:flex items-center gap-3">
             {isAuthenticated ? (
               <Link 
                 href={user?.role === 'admin' ? '/admin' : '/dashboard'}
-                className={cn(buttonVariants({ variant: "default" }), "bg-gold-500 hover:bg-gold-600 text-black font-semibold rounded-full gap-2 px-5")}
+                className={cn(
+                  buttonVariants({ variant: "default" }), 
+                  "bg-gold-500 hover:bg-gold-600 text-black font-semibold rounded-full gap-2 px-5"
+                )}
               >
                 <User size={16} />
                 {user?.role === 'admin' ? 'Admin Portal' : 'Dashboard'}
@@ -101,11 +112,10 @@ export default function Header() {
               <Link 
                 href="/login"
                 className={cn(
-                  buttonVariants({ variant: "outline" }), 
+                  "rounded-full px-6 py-2 h-10 text-sm font-semibold inline-flex items-center justify-center transition-all duration-300 shadow-md",
                   hasDarkBg
-                    ? "border-gold-500/50 text-gold-400 hover:text-gold-300 hover:bg-gold-500/10 hover:border-gold-500"
-                    : "border-white/40 text-white hover:bg-white/10 hover:text-white",
-                  "rounded-full px-5"
+                    ? "bg-gold-500 text-black hover:bg-gold-400"
+                    : "bg-white text-black hover:bg-gold-500 hover:text-black"
                 )}
               >
                 Sign In
@@ -113,37 +123,27 @@ export default function Header() {
             )}
           </div>
 
-          {/* Mobile Actions: Partner Button + Hamburger Menu */}
-          <div className="flex items-center gap-2 md:hidden">
-            <Link 
-              href="/partner"
-              className={cn(
-                buttonVariants({ variant: "outline" }),
-                "text-[10px] sm:text-xs font-semibold px-2 sm:px-3 h-8 border-gold-500/60 text-gold-500 hover:bg-gold-500/10 rounded-full whitespace-nowrap"
-              )}
-            >
-              <span className="hidden sm:inline">Partner With Us</span>
-              <span className="sm:hidden">Partner</span>
-            </Link>
-
+          {/* Mobile Navigation / Hamburger */}
+          <div className="flex items-center gap-2 lg:hidden">
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className={cn(hasDarkBg ? "text-gold-500" : "text-white")}>
                   <Menu />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[300px] flex flex-col pt-16 px-6">
+              <SheetContent side="right" className="w-[300px] flex flex-col pt-16 px-6 bg-[#0a0a0a] text-white border-l border-gold-500/20">
                 <div className="flex flex-col gap-6">
                   {mainNav.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
                       className={cn(
-                        "text-xl font-playfair transition-colors hover:text-gold-500",
-                        pathname === item.href && "text-gold-500"
+                        "flex items-center gap-3 text-lg font-playfair transition-colors hover:text-gold-500",
+                        pathname === item.href && "text-gold-500 font-bold"
                       )}
                     >
-                      {item.title}
+                      <span>{item.emoji}</span>
+                      <span>{item.title}</span>
                     </Link>
                   ))}
                 </div>
