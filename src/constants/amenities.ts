@@ -1,0 +1,17 @@
+export const amenitiesList = [
+  { id: 'wifi', label: 'Wi-Fi', icon: 'Wifi' },
+  { id: 'pool', label: 'Private Pool', icon: 'Waves' },
+  { id: 'ac', label: 'Air Conditioning', icon: 'Wind' },
+  { id: 'kitchen', label: 'Kitchen', icon: 'Utensils' },
+  { id: 'parking', label: 'Parking', icon: 'Car' },
+  { id: 'gym', label: 'Gym', icon: 'Dumbbell' },
+  { id: 'spa', label: 'Spa', icon: 'Flower2' },
+  { id: 'beachfront', label: 'Beachfront', icon: 'Palmtree' },
+  { id: 'mountain_view', label: 'Mountain View', icon: 'Mountain' },
+  { id: 'garden', label: 'Garden', icon: 'TreePine' },
+  { id: 'bbq', label: 'BBQ', icon: 'Flame' },
+  { id: 'fireplace', label: 'Fireplace', icon: 'Flame' },
+  { id: 'jacuzzi', label: 'Jacuzzi', icon: 'Bath' },
+  { id: 'home_theatre', label: 'Home Theatre', icon: 'Tv' },
+  { id: 'chef', label: 'Chef on Call', icon: 'ChefHat' },
+];
